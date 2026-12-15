@@ -11,7 +11,8 @@ struct ScoreBadge: View {
             Text("\(value)")
                 .font(.title.bold().monospacedDigit())
                 .foregroundStyle(color)
-                .contentTransition(.numericText(value: Double(value)))
+                // TODO 5 (parte a): que los dígitos "rueden" al cambiar
+                //   .contentTransition(.numericText(value: Double(value)))
             Text(title)
                 .font(.caption)
                 .foregroundStyle(.secondary)

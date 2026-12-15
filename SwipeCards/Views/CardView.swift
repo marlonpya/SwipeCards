@@ -12,16 +12,16 @@ struct CardView: View {
                 .opacity(isFlipped ? 0 : 1)
             back
                 .opacity(isFlipped ? 1 : 0)
-                // La cara de atrás ya viene girada: así su texto no se ve al revés
-                .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
+                // TODO 1 (parte b): gira la cara de atrás 180° para que su texto no se vea al revés
+                //   .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
         }
         .frame(width: 300, height: 400)
         .background(.background, in: .rect(cornerRadius: 24))
         .overlay(RoundedRectangle(cornerRadius: 24).stroke(.quaternary, lineWidth: 1))
         .shadow(color: .black.opacity(0.15), radius: 12, y: 6)
-        // Gira toda la tarjeta: 0° muestra el frente, 180° muestra el reverso
-        .rotation3DEffect(.degrees(isFlipped ? 180 : 0), axis: (x: 0, y: 1, z: 0),
-                          perspective: 0.6)
+        // TODO 1 (parte c): gira toda la tarjeta. 0° muestra el frente, 180° el reverso
+        //   .rotation3DEffect(.degrees(isFlipped ? 180 : 0), axis: (x: 0, y: 1, z: 0),
+        //                     perspective: 0.6)
     }
 
     private var front: some View {

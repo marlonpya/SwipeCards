@@ -11,14 +11,14 @@ struct FinishedView: View {
             Image(systemName: "trophy.fill")
                 .font(.system(size: 90))
                 .foregroundStyle(.yellow)
-                // PhaseAnimator: pasa de una fase a otra una y otra vez
-                .phaseAnimator([false, true]) { content, phase in
-                    content
-                        .scaleEffect(phase ? 1.15 : 1)
-                        .rotationEffect(.degrees(phase ? 8 : -8))
-                } animation: { _ in
-                    .spring(duration: 0.6, bounce: 0.5)
-                }
+                // TODO 4: haz que el trofeo "lata" sin parar con PhaseAnimator
+                //   .phaseAnimator([false, true]) { content, phase in
+                //       content
+                //           .scaleEffect(phase ? 1.15 : 1)
+                //           .rotationEffect(.degrees(phase ? 8 : -8))
+                //   } animation: { _ in
+                //       .spring(duration: 0.6, bounce: 0.5)
+                //   }
             Text("¡Terminaste el mazo!")
                 .font(.title.bold())
             Text("Sabes \(known) y vas a repasar \(review).")

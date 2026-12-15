@@ -20,10 +20,9 @@ struct SwipeableCardView: View {
             // Se inclina según el arrastre, como una carta en la mano
             .rotationEffect(.degrees(offset.width / 20))
             .onTapGesture {
-                // Resorte: va un poco más allá y regresa (bounce)
-                withAnimation(.spring(duration: 0.5, bounce: 0.3)) {
-                    isFlipped.toggle()
-                }
+                // TODO 1 (parte a): voltea con un resorte
+                //   withAnimation(.spring(duration: 0.5, bounce: 0.3)) { isFlipped.toggle() }
+                isFlipped.toggle()
             }
             .gesture(drag)
     }
@@ -31,24 +30,18 @@ struct SwipeableCardView: View {
     private var drag: some Gesture {
         DragGesture()
             .onChanged { value in
-                // La tarjeta sigue al dedo
-                offset = value.translation
+                // TODO 2: haz que la tarjeta siga al dedo
+                //   offset = value.translation
             }
             .onEnded { value in
-                if abs(value.translation.width) > threshold {
-                    // Sale volando hacia el lado del gesto y luego avisa al mazo
-                    let direction: SwipeDirection = value.translation.width > 0 ? .right : .left
-                    withAnimation(.easeIn(duration: 0.25)) {
-                        offset.width = direction == .right ? 600 : -600
-                    } completion: {
-                        onSwipe(direction)
-                    }
-                } else {
-                    // No llegó al límite: vuelve al centro con un resorte
-                    withAnimation(.spring(response: 0.4, dampingFraction: 0.5)) {
-                        offset = .zero
-                    }
-                }
+                // TODO 3: al soltar
+                //   - Si abs(value.translation.width) > threshold:
+                //       direction = .right si fue a la derecha, si no .left
+                //       withAnimation(.easeIn(duration: 0.25)) { offset.width = ±600 }
+                //       completion: { onSwipe(direction) }
+                //   - Si no: vuelve al centro con un resorte
+                //       withAnimation(.spring(response: 0.4, dampingFraction: 0.5)) { offset = .zero }
+                offset = .zero
             }
     }
 

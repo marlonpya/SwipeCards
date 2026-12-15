@@ -22,9 +22,9 @@ struct DeckView: View {
             Spacer(minLength: 0)
         }
         .padding()
-        // Vibración corta cada vez que cambia un contador (en un iPhone real)
-        .sensoryFeedback(.success, trigger: viewModel.knownCount)
-        .sensoryFeedback(.warning, trigger: viewModel.reviewCount)
+        // TODO 5 (parte b): vibración corta cuando cambia un contador (en un iPhone real)
+        //   .sensoryFeedback(.success, trigger: viewModel.knownCount)
+        //   .sensoryFeedback(.warning, trigger: viewModel.reviewCount)
     }
 
     private var header: some View {
